@@ -1,0 +1,54 @@
+{
+  "name": "agh-live-compact",
+  "version": "1.1.22",
+  "description": "In-place, prefix-preserving shrinking of long tool output in the AGH harness. Back up first, replace one arriving result, never rewrite the cached prefix.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "agh-plugin",
+    "compaction",
+    "context",
+    "tool-output"
+  ],
+  "engines": {
+    "node": "^22.19 || >=24",
+    "agh": ">=0.1.0 <0.2.0"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "liveCompact",
+        "apiRange": "^5.0.0",
+        "id": "ext:agh-live-compact",
+        "inject": [
+          "tools",
+          "hooks",
+          "skills"
+        ],
+        "metadata": {
+          "displayName": "Live Compact",
+          "summary": "Shrink long tool output in place before it reaches history, keeping the cached prefix and backing up the original.",
+          "description": "Shrink long tool output in place before it reaches history, keeping the cached prefix and backing up the original.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "边做边压 Live Compact",
+              "summary": "在工具结果进入历史前就地收短，保留已缓存前缀，先备份原文。",
+              "description": "在工具结果进入历史前就地收短，保留已缓存前缀，先备份原文。"
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills"
+    ]
+  }
+}

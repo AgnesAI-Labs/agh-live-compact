@@ -1,2 +1,31 @@
-# agh-live-compact
-In-place, prefix-preserving shrinking of long tool output in the AGH harness. Back up first, replace one arriving result, never rewrite the cached prefix.
+# 边做边压 Live Compact
+
+长任务里，读过的日志、跑过的命令和工具输出会越积越多。Live Compact 会在**工具结果回到历史之前**
+检查一次，把能安全收短的结果整理一下：超出预算的保留有界摘录，估算超过 32000 token 的只留指针。
+收短前后只替换**刚到的那一条**结果，切点之前的原文保持原样；整理前先备份原文，备份写不成就不切。
+
+## 装上之后
+
+- 无需配置。设 `LIVE_COMPACT_POINTER_TOKENS` 可改指针阈值（例如 `8000`）。
+- 失败的工具结果保持完整，不再截短；退出码与诊断原文照旧。
+- 被收短的原文在 `$AGH_HOME/live-compact/shadow`（未设 `AGH_HOME` 时 `~/.agh/live-compact/shadow`）。
+
+## 工具
+
+| 工具 | 作用 |
+| --- | --- |
+| `live_compact_stats` | 列出已有备份的编号、工具名、字节数与估算 token；没有备份时也报告当前阈值 |
+| `live_compact_recall` | 按编号读回原文，默认有界，超出部分明确标注未读 |
+
+## 与源头实现的差异
+
+本包面向 AGH 的社区插件表面（`hooks`、`tools`、`skills`）重新实现：
+
+- 收短发生在 AGH 的 `tool_result` 改写钩子上，而不是替换宿主的压缩引擎；
+- 宿主自己的上下文压缩与轮末维护仍由 AGH 负责，本包不改写既有历史，也不动已进缓存的前缀；
+- 因此没有跨轮次的大切片、切点选择、Windows 目录 DACL 加固与网页端预设接管；这些能力依赖宿主内部
+  接口，超出社区插件可表达的范围。
+
+## 许可
+
+MIT。原始设计来自上游同名插件，本包按 AGH 插件契约重写。

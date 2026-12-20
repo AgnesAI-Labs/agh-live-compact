@@ -1,0 +1,10 @@
+{
+  "managedBy": "agh-plugin-factory",
+  "packageName": "agh-live-compact",
+  "version": "1.1.22",
+  "canonicalId": "npm:dsh-live-compact@1.1.22",
+  "originRepo": "Tranquillitatis-Lab/dsh-live-compact",
+  "sourceDigest": "sha256:10365e77aa49f85d15bfd82ecae16b3883c1e9904b35213e7b38e040fabae6dd",
+  "candidateDigest": "sha256:3730313e7c31eb81ecd7ba8275f422dcc5602a76a18078c9b775872b5a85f443",
+  "updatedAt": "2026-12-20T09:06:18.369Z"
+}
